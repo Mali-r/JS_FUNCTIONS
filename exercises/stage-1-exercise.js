@@ -54,9 +54,8 @@ console.log(getDailySalesTarget(foodTruck));
 // Expected output: "Chrome and Burger is located in Bangkok."
 
 function describeTruck(truck) {
-  return truck.name + ' is located in ' + truck.location;// TODO: your code here
+  return `${truck.name} is located in ${truck.location}.`;// TODO: your code here
 }
 
 console.log(describeTruck(foodTruck));
 // "Chrome and Burger is located in Bangkok."
-
