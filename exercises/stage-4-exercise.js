@@ -17,9 +17,10 @@ import { menuItems, orders } from "../fakeData/foodTruckDB.js";
 // Expected output: one item — Neon Cola
 
 function getUnavailableItems(items) {
-  // TODO: your code here
+  return items.filter((item) => item.isAvailable === false);// TODO: your code here
 }
 
+console.log("Ex.1 UnavailableItems Ans. >>");
 console.log(getUnavailableItems(menuItems));
 // [ { id: 4, name: 'Neon Cola', category: 'drink', price: 50, isAvailable: false, stock: 0 } ]
 
@@ -30,9 +31,9 @@ console.log(getUnavailableItems(menuItems));
 // Expected output: Chrome Classic (180), Crispy Circuit Fries (90), Neon Cola (50)
 
 function getAffordableItems(items) {
-  // TODO: your code here
+  return items.filter((item) => item.price < 200);// TODO: your code here
 }
-
+console.log("Ex.2 Price less than 200 Ans. >>");
 console.log(getAffordableItems(menuItems));
 // [ { name: 'Chrome Classic', price: 180, ... }, { name: 'Crispy Circuit Fries', price: 90, ... }, { name: 'Neon Cola', price: 50, ... } ]
 
@@ -43,9 +44,10 @@ console.log(getAffordableItems(menuItems));
 // Expected output: Double Engine (6), Neon Cola (0), Spicy Gear Burger (8)
 
 function getLowStockItems(items) {
-  // TODO: your code here
+  return items.filter((item) => item.stock < 10);// TODO: your code here
 }
 
+console.log("Ex.3 Stock less than 10 Ans. >>");
 console.log(getLowStockItems(menuItems));
 // [ { name: 'Double Engine', stock: 6, ... }, { name: 'Neon Cola', stock: 0, ... }, { name: 'Spicy Gear Burger', stock: 8, ... } ]
 
@@ -56,12 +58,16 @@ console.log(getLowStockItems(menuItems));
 // Expected output: ORD-001 (Mali) and ORD-003 (Nina)
 
 function getCompletedOrders(orderList) {
-  // TODO: your code here
+  return orderList.filter((order) => order.status === "completed");// TODO: your code here
 }
 
+console.log("Ex.4 Completed Orders Ans. >>");
 console.log(getCompletedOrders(orders));
 // [ { id: 'ORD-001', customerName: 'Mali', status: 'completed', ... }, { id: 'ORD-003', customerName: 'Nina', status: 'completed', ... } ]
-
+const completed = getCompletedOrders(orders);
+const idCustomerName = completed
+  .map((order) => `${order.id} (${order.customerName})`).join(" and ");
+console.log(`Expected Output: ${idCustomerName}`);
 // ---------------------------------------------------------------------------
 // Exercise 5
 // Write a function called getAvailableBurgers.
@@ -72,11 +78,16 @@ console.log(getCompletedOrders(orders));
 // Expected output: Chrome Classic, Double Engine, Spicy Gear Burger
 
 function getAvailableBurgers(items) {
-  // TODO: your code here
+  return items.filter((item) => item.category === "burger" && item.isAvailable === true);// TODO: your code here
 }
 
+console.log("Ex.5 Ans. >>");
 console.log(getAvailableBurgers(menuItems));
 // [ { name: 'Chrome Classic', category: 'burger', isAvailable: true, ... }, { name: 'Double Engine', ... }, { name: 'Spicy Gear Burger', ... } ]
+const availableBurgers = getAvailableBurgers(menuItems);
+const burgers = availableBurgers
+  .map((item) => item.name).join(", ");
+console.log(`Expected Output: ${burgers}`);
 
 // ---------------------------------------------------------------------------
 // Exercise 6
@@ -87,8 +98,13 @@ console.log(getAvailableBurgers(menuItems));
 // Expected output for maximumPrice 220: Chrome Classic (180) and Spicy Gear Burger (220)
 
 function getBurgersWithinBudget(items, maximumPrice) {
-  // TODO: your code here
+  return items.filter((item) => item.category === "burger" && item.price <= maximumPrice);// TODO: your code here
 }
 
+console.log("Ex.6 burgers price <= maximumPrice Ans. >>");
 console.log(getBurgersWithinBudget(menuItems, 220));
 // [ { name: 'Chrome Classic', price: 180, ... }, { name: 'Spicy Gear Burger', price: 220, ... } ]
+const burgerBudget = getBurgersWithinBudget(menuItems, 220);
+const cheapBurger = burgerBudget
+  .map((item) => `${item.name} (${item.price})`).join(" and ");
+console.log(`Burgers for maximumPrice: ${cheapBurger}`);
